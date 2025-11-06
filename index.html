@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title></title>
     <link rel="stylesheet" href="index.css"/>
 </head>
 <body>
@@ -18,15 +18,42 @@
         <div class="menu">
             <nav>
                 <ul>
-                    <li><img src="image/dashboard.png">Dashboard</li>
-                    <li><img src="image/users.png">Users</li>
-                    <li><img src="image/profile.png">My Profile</li>
-                    <li><img src="image/settings.png">Settings</li>
+                    <li class="active" onclick="loadmodules(1)"><img src="image/dashboard.png">Dashboard</li>
+                    <li onclick="loadmodules(2)"><img src="image/users.png">Users</li>
+                    <li onclick="loadmodules(3)"><img src="image/profile.png">My Profile</li>
+                    <li onclick="loadmodules(4)"><img src="image/settings.png">Settings</li>
                 </ul>
             </nav>
         </div>
-        <div class="workspace">Workspace</div>
+        <div class="workspace">
+            <iframe src="dashboard.html" id="ifrm"></iframe>  
+        </div>
         <div class="footer">Copyright @reserved 2025</div>
     </section>
 </body>
+<script>
+    function loadmodules(mid){
+        const menuItems = document.querySelectorAll('section .menu nav ul li');
+        //remove active on the li tag
+        for(li of menuItems)
+            li.classList.remove('active');
+        //Add active on the li tag which is selected by user
+        event.currentTarget.classList.add('active');
+
+        switch(mid){
+            case 1:
+                ifrm.src = "dashboard.html";
+                break;
+            case 2:
+                ifrm.src = "users.html";
+                break;
+            case 3:
+                ifrm.src = "myprofile.html";
+                break;
+            case 4:
+                ifrm.src = "settings.html";
+                break;
+        }
+    }
+</script>
 </html>
